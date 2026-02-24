@@ -1,0 +1,320 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "./styles/themes.css";
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&family=Outfit:wght@300;400;500;600;700&display=swap');
+@import url('https://api.fontshare.com/v2/css?f[]=clash-display@200,300,400,500,600,700&display=swap');
+
+@custom-variant dark (&:is(.dark *));
+@plugin "tailwindcss-animate";
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --font-sans: "Outfit", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+  --font-display: "Clash Display", sans-serif;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+}
+
+/* 回退默认值（Cyber Deck），当未设置 data-theme 时生效 */
+:root {
+  --radius: 0.25rem;
+  --background: oklch(0.14 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.17 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.17 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.85 0.25 150);
+  --primary-foreground: oklch(0.14 0 0);
+  --secondary: oklch(0.25 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.25 0 0);
+  --muted-foreground: oklch(0.65 0 0);
+  --accent: oklch(0.75 0.18 250);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.6 0.25 25);
+  --border: oklch(0.3 0 0);
+  --input: oklch(0.3 0 0);
+  --ring: oklch(0.85 0.25 150);
+
+  /* 主题扩展变量的默认值 */
+  --card-radius: 4px;
+  --backdrop-blur: blur(32px);
+  --shadow-elevation: 0 25px 50px -12px rgba(0, 0, 0, 0.8), inset 0 1px 1px rgba(255, 255, 255, 0.08);
+  --panel-bg: rgba(17, 17, 19, 0.45);
+  --panel-border: 1px solid rgba(255, 255, 255, 0.04);
+  --body-bg-grid: linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  --noise-opacity: 0.15;
+  --enable-clip-path: 1;
+  --enable-glitch: 1;
+  --btn-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 2px 4px rgba(0, 0, 0, 0.5);
+  --glow-color: rgba(16, 185, 129, 0.2);
+
+  --theme-font-heading: "Clash Display", sans-serif;
+  --theme-font-body: "Outfit", sans-serif;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: var(--theme-font-body);
+    background-color: var(--background);
+    background-image: var(--body-bg-grid);
+    background-size: 40px 40px;
+    background-attachment: fixed;
+    position: relative;
+    min-height: 100vh;
+  }
+
+  /* 噪点纹理叠加层 — 受主题变量 --noise-opacity 控制 */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background: url('data:image/svg+xml,%3Csvg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"%3E%3Cfilter id="noiseFilter"%3E%3CfeTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="3" stitchTiles="stitch"/%3E%3C/filter%3E%3Crect width="100%25" height="100%25" filter="url(%23noiseFilter)" opacity="0.4"/%3E%3C/svg%3E');
+    opacity: var(--noise-opacity, 0.15);
+    z-index: 50;
+    mix-blend-mode: overlay;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--theme-font-heading);
+    @apply tracking-tight;
+  }
+
+  code,
+  pre {
+    @apply font-mono;
+    font-variant-ligatures: contextual;
+  }
+}
+
+@layer utilities {
+
+  /* 玻璃面板 — 主题感知 */
+  .glass-panel {
+    background: var(--panel-bg);
+    backdrop-filter: var(--backdrop-blur);
+    -webkit-backdrop-filter: var(--backdrop-blur);
+    border: var(--panel-border);
+    box-shadow: var(--shadow-elevation);
+    border-radius: var(--card-radius);
+  }
+
+  /* 直角硬线版本玻璃面板 — 高密度列表用 */
+  .glass-panel-sharp {
+    background: var(--panel-bg);
+    backdrop-filter: blur(16px);
+    border: var(--panel-border);
+    border-top-color: rgba(255, 255, 255, 0.1);
+  }
+
+  /* 触感按钮 */
+  .tactile-btn {
+    @apply relative overflow-hidden transition-all duration-200 active:scale-95;
+    box-shadow: var(--btn-shadow);
+    border-radius: var(--card-radius);
+  }
+
+  /* Cyber Deck 主题特有：切角玻璃与组件 */
+  [data-theme='cyber'] .glass-panel,
+  [data-theme='cyber'] .glass-panel-sharp,
+  [data-theme='cyber'] .tactile-btn {
+    clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+    border-radius: 0;
+  }
+
+  [data-theme='brutal'] .glass-panel,
+  [data-theme='brutal'] .glass-panel-sharp,
+  [data-theme='brutal'] .tactile-btn {
+    border-radius: 0;
+  }
+
+  .tactile-btn:hover {
+    filter: brightness(1.15);
+  }
+
+  /* 发光边框 */
+  .glow-border {
+    position: relative;
+  }
+
+  .glow-border::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(45deg, var(--primary), transparent, var(--accent), transparent);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    opacity: 0.5;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+  }
+
+  .glow-border:hover::after {
+    opacity: 1;
+  }
+
+  /* 故障文字效果 — 仅在 Cyber 主题下启用 (其他主题通过 themes.css 禁用) */
+  .glitch-text {
+    position: relative;
+  }
+
+  .glitch-text::before,
+  .glitch-text::after {
+    content: attr(data-text);
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0.8;
+  }
+
+  .glitch-text::before {
+    left: 2px;
+    text-shadow: -1px 0 red;
+    animation: glitch-anim-1 2s infinite linear alternate-reverse;
+  }
+
+  .glitch-text::after {
+    left: -2px;
+    text-shadow: -1px 0 blue;
+    animation: glitch-anim-2 3s infinite linear alternate-reverse;
+  }
+
+  /* 核心呼吸光效 */
+  .core-breathing {
+    animation: core-breath 3s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes glitch-anim-1 {
+  0% {
+    clip-path: inset(20% 0 80% 0);
+    transform: translate(-2px, 1px);
+  }
+
+  20% {
+    clip-path: inset(60% 0 10% 0);
+    transform: translate(2px, -1px);
+  }
+
+  40% {
+    clip-path: inset(40% 0 50% 0);
+    transform: translate(-2px, 2px);
+  }
+
+  60% {
+    clip-path: inset(80% 0 5% 0);
+    transform: translate(2px, -2px);
+  }
+
+  80% {
+    clip-path: inset(10% 0 70% 0);
+    transform: translate(-1px, 1px);
+  }
+
+  100% {
+    clip-path: inset(30% 0 40% 0);
+    transform: translate(1px, -1px);
+  }
+}
+
+@keyframes glitch-anim-2 {
+  0% {
+    clip-path: inset(10% 0 60% 0);
+    transform: translate(2px, -1px);
+  }
+
+  20% {
+    clip-path: inset(30% 0 20% 0);
+    transform: translate(-2px, 1px);
+  }
+
+  40% {
+    clip-path: inset(70% 0 10% 0);
+    transform: translate(2px, 2px);
+  }
+
+  60% {
+    clip-path: inset(20% 0 50% 0);
+    transform: translate(-2px, -2px);
+  }
+
+  80% {
+    clip-path: inset(50% 0 30% 0);
+    transform: translate(1px, -1px);
+  }
+
+  100% {
+    clip-path: inset(5% 0 80% 0);
+    transform: translate(-1px, 1px);
+  }
+}
+
+@keyframes core-breath {
+  0% {
+    box-shadow: 0 0 10px var(--primary), 0 0 20px var(--primary);
+  }
+
+  100% {
+    box-shadow: 0 0 20px var(--primary), 0 0 40px var(--primary);
+  }
+}
+
+/* 自定义滚动条 — 主题感知 */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--background);
+  border-left: 1px solid var(--border);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--muted-foreground);
+  border-radius: var(--card-radius);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--primary);
+}

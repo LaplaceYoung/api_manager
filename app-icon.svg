@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <linearGradient id="bgGradient" x1="0" y1="0" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#18181b"/>
+      <stop offset="50%" stop-color="#09090b"/>
+      <stop offset="100%" stop-color="#000000"/>
+    </linearGradient>
+    
+    <linearGradient id="glowGradient" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#34d399"/>
+      <stop offset="50%" stop-color="#10b981"/>
+      <stop offset="100%" stop-color="#047857"/>
+    </linearGradient>
+
+    <linearGradient id="glowAccent" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#7dd3fc"/>
+      <stop offset="100%" stop-color="#0284c7"/>
+    </linearGradient>
+
+    <filter id="neonGlow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="15" result="blur1" />
+      <feGaussianBlur in="SourceGraphic" stdDeviation="30" result="blur2" />
+      <feGaussianBlur in="SourceGraphic" stdDeviation="45" result="blur3" />
+      <feMerge>
+        <feMergeNode in="blur3" />
+        <feMergeNode in="blur2" />
+        <feMergeNode in="blur1" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <!-- Pattern for industrial grid -->
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#27272a" stroke-width="1.5" stroke-opacity="0.3" />
+      <circle cx="40" cy="40" r="1.5" fill="#3f3f46" fill-opacity="0.5"/>
+    </pattern>
+  </defs>
+
+  <!-- Background Base -->
+  <rect width="1024" height="1024" rx="224" fill="url(#bgGradient)" />
+  
+  <!-- Industrial Mesh Grid Overlay -->
+  <rect width="1024" height="1024" rx="224" fill="url(#grid)" />
+
+  <!-- Outer Frame -->
+  <rect x="32" y="32" width="960" height="960" rx="192" fill="none" stroke="#27272a" stroke-width="12" />
+  <!-- Corner Trims -->
+  <path d="M 224 40 L 40 224 M 800 40 L 984 224 M 40 800 L 224 984 M 984 800 L 800 984" stroke="#3f3f46" stroke-width="16" stroke-linecap="round" />
+
+  <!-- Shield/Vault Core Background -->
+  <polygon points="512,180 820,330 820,690 512,840 204,690 204,330" fill="#050505" stroke="#18181b" stroke-width="20" stroke-linejoin="round"/>
+  <!-- Shield Inner Border with faint glow -->
+  <polygon points="512,210 780,350 780,670 512,810 244,670 244,350" fill="none" stroke="url(#glowAccent)" stroke-width="4" stroke-opacity="0.4" stroke-linejoin="round"/>
+
+  <!-- KeyForge Logo Graphic - "The Digital Skeleton Key" -->
+  <g filter="url(#neonGlow)">
+    <!-- Top Key Head (Hexagonal vault handle) -->
+    <path d="M 432 290 L 592 290 L 650 390 L 592 490 L 432 490 L 374 390 Z" fill="none" stroke="url(#glowGradient)" stroke-width="45" stroke-linejoin="round" />
+    <!-- Inner glowing dot in the handle -->
+    <circle cx="512" cy="390" r="28" fill="url(#glowGradient)" />
+    
+    <!-- Key Stem -->
+    <rect x="488" y="500" width="48" height="280" fill="url(#glowGradient)" rx="12" />
+    
+    <!-- Key Teeth / Circuit lines -->
+    <rect x="520" y="600" width="110" height="40" fill="url(#glowGradient)" rx="12" />
+    <rect x="520" y="680" width="80" height="40" fill="url(#glowGradient)" rx="12" />
+  </g>
+
+  <!-- Industrial Rivets -->
+  <circle cx="120" cy="120" r="16" fill="#27272a" />
+  <circle cx="120" cy="120" r="6" fill="#09090b" />
+  
+  <circle cx="904" cy="120" r="16" fill="#27272a" />
+  <circle cx="904" cy="120" r="6" fill="#09090b" />
+  
+  <circle cx="120" cy="904" r="16" fill="#27272a" />
+  <circle cx="120" cy="904" r="6" fill="#09090b" />
+  
+  <circle cx="904" cy="904" r="16" fill="#27272a" />
+  <circle cx="904" cy="904" r="6" fill="#09090b" />
+
+</svg>

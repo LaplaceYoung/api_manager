@@ -1,0 +1,58 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# AI/Tool config
+.claude/
+.gemini/
+
+# Design docs and prompts
+PRD.md
+prompt.json
+提供设计优化方案.md
+
+# Scripts and test artifacts
+scripts/
+ts_errors.txt
+ts_errors_utf8.txt
+install.log
+image.png
+*.log
+
+# Generated images (design references)
+Generated Image*.jpeg
+这是需要的所有图像资源*.jpeg
+
+# Tauri build artifacts
+src-tauri/target/
+src-tauri/cargo_check.log
+src-tauri/cargo_err.log
+src-tauri/test.log
+
+# Permissions (legacy)
+permissions/
+
+# Build log
+tauri_build_log.txt
+ts_build_errors.txt

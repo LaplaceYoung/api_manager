@@ -1,0 +1,317 @@
+/* ============================================================
+ * KeyForge 多主题系统 — 5套视觉方案
+ * 通过 data-theme 属性在 <html> 上切换
+ * ============================================================ */
+
+/* ----------------------------------------------------------
+ * 方案 1: Vision Glass — Apple Vision Pro 液态玻璃
+ * -------------------------------------------------------- */
+[data-theme='vision'] {
+    --radius: 1.5rem;
+    --background: #000000;
+    --foreground: rgba(255, 255, 255, 0.95);
+    --card: rgb(from rgba(255, 255, 255, 0.03) r g b / calc(alpha * var(--panel-alpha-multiplier, 1)));
+    --card-foreground: rgba(255, 255, 255, 0.95);
+    --popover: rgb(from rgba(255, 255, 255, 0.03) r g b / calc(alpha * var(--panel-alpha-multiplier, 1)));
+    --popover-foreground: rgba(255, 255, 255, 0.95);
+    --primary: #a78bfa;
+    --primary-foreground: #000000;
+    --secondary: rgb(from rgba(255, 255, 255, 0.06) r g b / calc(alpha * var(--panel-alpha-multiplier, 1)));
+    --secondary-foreground: rgba(255, 255, 255, 0.9);
+    --muted: rgb(from rgba(255, 255, 255, 0.06) r g b / calc(alpha * var(--panel-alpha-multiplier, 1)));
+    --muted-foreground: rgba(255, 255, 255, 0.6);
+    --accent: #ec4899;
+    --accent-foreground: rgba(255, 255, 255, 0.95);
+    --destructive: #ef4444;
+    --border: rgba(255, 255, 255, 0.15);
+    --input: rgb(from rgba(255, 255, 255, 0.1) r g b / calc(alpha * var(--panel-alpha-multiplier, 1)));
+    --ring: #a78bfa;
+
+    /* 主题特有变量 (多维物理规则) */
+    --theme-font-heading: 'Outfit', sans-serif;
+    --theme-font-body: 'Outfit', sans-serif;
+    --card-radius: 32px;
+    --backdrop-blur: blur(40px);
+    --shadow-elevation: inset 0 0 30px rgba(255, 255, 255, 0.05);
+    /* 强烈内发光 */
+    --panel-bg: rgb(from rgba(255, 255, 255, 0.05) r g b / calc(alpha * var(--panel-alpha-multiplier, 1)));
+    /* 极高透明度 */
+    --panel-border: 1px solid rgba(255, 255, 255, 0.2);
+    --body-bg-image: url('/assets/themes/vision-bg.jpg');
+    --body-bg-grid: none;
+    --noise-opacity: 0.05;
+    --enable-clip-path: 0;
+    --enable-glitch: 0;
+    --btn-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15), 0 2px 8px rgba(0, 0, 0, 0.3);
+    --glow-color: rgba(167, 139, 250, 0.3);
+}
+
+/* 极光流体背景 */
+[data-theme='vision'] body {
+    background-image: var(--body-bg-image);
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+}
+
+/* ----------------------------------------------------------
+ * 方案 2: Retro Pop — 新粗野主义 (Neo-Brutalism)
+ * -------------------------------------------------------- */
+[data-theme='brutal'] {
+    --radius: 0.25rem;
+    --background: #f0f0f0;
+    --foreground: #000000;
+    --card: rgb(from #ffffff r g b / calc(alpha * var(--panel-alpha-multiplier, 1)));
+    --card-foreground: #000000;
+    --popover: rgb(from #ffffff r g b / calc(alpha * var(--panel-alpha-multiplier, 1)));
+    --popover-foreground: #000000;
+    --primary: #3b82f6;
+    --primary-foreground: #ffffff;
+    --secondary: rgb(from #e5e7eb r g b / calc(alpha * var(--panel-alpha-multiplier, 1)));
+    --secondary-foreground: #000000;
+    --muted: rgb(from #e5e7eb r g b / calc(alpha * var(--panel-alpha-multiplier, 1)));
+    --muted-foreground: #4b5563;
+    --accent: #CCFF00;
+    --accent-foreground: #000000;
+    --destructive: #ef4444;
+    --border: #000000;
+    --input: rgb(from #e5e7eb r g b / calc(alpha * var(--panel-alpha-multiplier, 1)));
+    --ring: #3b82f6;
+
+    --theme-font-heading: 'Clash Display', sans-serif;
+    --theme-font-body: 'JetBrains Mono', monospace;
+    --card-radius: 0px;
+    /* 直角 */
+    --backdrop-blur: none;
+    /* 无模糊 */
+    --shadow-elevation: 4px 4px 0px 0px #000000;
+    /* 硬阴影/贴纸感 */
+    --panel-bg: rgb(from #ffffff r g b / calc(alpha * var(--panel-alpha-multiplier, 1)));
+    --panel-border: 3px solid #000000;
+    /* 粗黑边 */
+    --body-bg-image: url('/assets/themes/brutal-grid.jpg');
+    --body-bg-grid: none;
+    --noise-opacity: 0;
+    --enable-clip-path: 0;
+    --enable-glitch: 0;
+    --btn-shadow: 3px 3px 0px 0px #000000;
+    --glow-color: transparent;
+
+    color-scheme: light;
+}
+
+[data-theme='brutal'] body {
+    background-color: #f0f0f0;
+    background-image: var(--body-bg-image);
+    background-size: cover;
+    background-attachment: fixed;
+    background-position: center;
+}
+
+/* ----------------------------------------------------------
+ * 方案 3: Fluent Mica — 微软云母 (Windows 11 原生)
+ * -------------------------------------------------------- */
+[data-theme='fluent'] {
+    --radius: 0.5rem;
+    --background: #202020;
+    --foreground: #ffffff;
+    --card: rgb(from rgba(45, 45, 45, 0.6) r g b / calc(alpha * var(--panel-alpha-multiplier, 1)));
+    --card-foreground: #ffffff;
+    --popover: rgb(from rgba(45, 45, 45, 0.8) r g b / calc(alpha * var(--panel-alpha-multiplier, 1)));
+    --popover-foreground: #ffffff;
+    --primary: #60cdff;
+    --primary-foreground: #003e5c;
+    --secondary: rgb(from rgba(255, 255, 255, 0.06) r g b / calc(alpha * var(--panel-alpha-multiplier, 1)));
+    --secondary-foreground: #ffffff;
+    --muted: rgb(from rgba(255, 255, 255, 0.06) r g b / calc(alpha * var(--panel-alpha-multiplier, 1)));
+    --muted-foreground: #a1a1a1;
+    --accent: #60cdff;
+    --accent-foreground: #003e5c;
+    --destructive: #ff99a4;
+    --border: rgba(255, 255, 255, 0.08);
+    --input: rgb(from rgba(255, 255, 255, 0.06) r g b / calc(alpha * var(--panel-alpha-multiplier, 1)));
+    --ring: #60cdff;
+
+    --theme-font-heading: 'Outfit', sans-serif;
+    --theme-font-body: 'Outfit', sans-serif;
+    --card-radius: 8px;
+    /* 标准圆润 */
+    --backdrop-blur: blur(20px);
+    --shadow-elevation: 0 4px 12px rgba(0, 0, 0, 0.3);
+    /* 弥散阴影 */
+    --panel-bg: rgb(from rgba(45, 45, 45, 0.6) r g b / calc(alpha * var(--panel-alpha-multiplier, 1)));
+    --panel-border: 1px solid rgba(255, 255, 255, 0.08);
+    --body-bg-image: url('/assets/themes/fluent-bg.jpg');
+    --body-bg-grid: none;
+    --noise-opacity: 0.12;
+    --enable-clip-path: 0;
+    --enable-glitch: 0;
+    --btn-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 1px 3px rgba(0, 0, 0, 0.2);
+    --glow-color: rgba(96, 205, 255, 0.15);
+}
+
+[data-theme='fluent'] body {
+    background-color: #202020;
+    background-image: var(--body-bg-image);
+    background-size: cover;
+    background-attachment: fixed;
+    background-position: center;
+}
+
+/* ----------------------------------------------------------
+ * 方案 4: Cyber Deck — 赛博朋克硬核终端 (默认主题)
+ * -------------------------------------------------------- */
+[data-theme='cyber'] {
+    --radius: 0.25rem;
+    --background: oklch(0.14 0 0);
+    --foreground: oklch(0.985 0 0);
+    --card: rgb(from oklch(0.17 0 0) r g b / calc(alpha * var(--panel-alpha-multiplier, 1)));
+    --card-foreground: oklch(0.985 0 0);
+    --popover: rgb(from oklch(0.17 0 0) r g b / calc(alpha * var(--panel-alpha-multiplier, 1)));
+    --popover-foreground: oklch(0.985 0 0);
+    --primary: oklch(0.85 0.25 150);
+    --primary-foreground: oklch(0.14 0 0);
+    --secondary: rgb(from oklch(0.25 0 0) r g b / calc(alpha * var(--panel-alpha-multiplier, 1)));
+    --secondary-foreground: oklch(0.985 0 0);
+    --muted: rgb(from oklch(0.25 0 0) r g b / calc(alpha * var(--panel-alpha-multiplier, 1)));
+    --muted-foreground: oklch(0.65 0 0);
+    --accent: oklch(0.75 0.18 250);
+    --accent-foreground: oklch(0.985 0 0);
+    --destructive: oklch(0.6 0.25 25);
+    --border: oklch(0.3 0 0);
+    --input: rgb(from oklch(0.3 0 0) r g b / calc(alpha * var(--panel-alpha-multiplier, 1)));
+    --ring: oklch(0.85 0.25 150);
+
+    --theme-font-heading: 'JetBrains Mono', monospace;
+    --theme-font-body: 'JetBrains Mono', monospace;
+    --card-radius: 0px;
+    /* 切角准备 */
+    --backdrop-blur: none;
+    --shadow-elevation: 0 0 15px rgba(0, 255, 65, 0.15);
+    /* 霓虹轻度呼吸外发光 */
+    --panel-bg: rgb(from rgba(0, 20, 0, 0.85) r g b / calc(alpha * var(--panel-alpha-multiplier, 1)));
+    /* 几乎不透明深的半透明黑 */
+    --panel-border: 1px solid var(--primary);
+    /* 细线科技边框 */
+    --body-bg-image: url('/assets/themes/cyber-grid.png');
+    --body-bg-grid: none;
+    --noise-opacity: 0.15;
+    --enable-clip-path: 1;
+    --enable-glitch: 1;
+    --btn-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 2px 4px rgba(0, 0, 0, 0.5);
+    --glow-color: rgba(16, 185, 129, 0.2);
+}
+
+[data-theme='cyber'] body {
+    background-color: var(--background);
+    background-image: var(--body-bg-image);
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+}
+
+/* ----------------------------------------------------------
+ * 方案 5: Zen Paper — 禅意纸墨 (仿E-Ink)
+ * -------------------------------------------------------- */
+[data-theme='zen'] {
+    --radius: 0.375rem;
+    --background: #fafaf9;
+    --foreground: #37352f;
+    --card: rgb(from #ffffff r g b / calc(alpha * var(--panel-alpha-multiplier, 1)));
+    --card-foreground: #37352f;
+    --popover: rgb(from #ffffff r g b / calc(alpha * var(--panel-alpha-multiplier, 1)));
+    --popover-foreground: #37352f;
+    --primary: #37352f;
+    --primary-foreground: #ffffff;
+    --secondary: rgb(from #f5f5f4 r g b / calc(alpha * var(--panel-alpha-multiplier, 1)));
+    --secondary-foreground: #37352f;
+    --muted: rgb(from #f5f5f4 r g b / calc(alpha * var(--panel-alpha-multiplier, 1)));
+    --muted-foreground: #787774;
+    --accent: #2e5c88;
+    --accent-foreground: #ffffff;
+    --destructive: #e16259;
+    --border: #e5e5e5;
+    --input: rgb(from #e5e5e5 r g b / calc(alpha * var(--panel-alpha-multiplier, 1)));
+    --ring: #37352f;
+
+    --theme-font-heading: 'PT Serif', 'Merriweather', serif;
+    /* 衬线体 */
+    --theme-font-body: 'Outfit', sans-serif;
+    --card-radius: 4px;
+    /* 微圆角，模仿纸张裁切 */
+    --backdrop-blur: none;
+    --shadow-elevation: 0 4px 20px rgba(0, 0, 0, 0.04);
+    /* 环境光遮蔽 */
+    --panel-bg: rgb(from #ffffff r g b / calc(alpha * var(--panel-alpha-multiplier, 1)));
+    --panel-border: 1px solid #e5e5e5;
+    /* 极淡模拟纸边 */
+    --body-bg-image: url('/assets/themes/zen-paper.png');
+    --body-bg-grid: none;
+    --noise-opacity: 0.03;
+    --enable-clip-path: 0;
+    --enable-glitch: 0;
+    --btn-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+    --glow-color: transparent;
+
+    color-scheme: light;
+}
+
+/* 纸张纹理 */
+[data-theme='zen'] body {
+    background-color: #fafaf9;
+    background-image: var(--body-bg-image);
+    background-repeat: repeat;
+}
+
+/* ============================================================
+ * 主题条件降级 — 禁用不适用的动画/效果
+ * ============================================================ */
+
+/* 在亮色主题中禁用 glitch 动画 */
+[data-theme='brutal'] .glitch-text::before,
+[data-theme='brutal'] .glitch-text::after,
+[data-theme='zen'] .glitch-text::before,
+[data-theme='zen'] .glitch-text::after,
+[data-theme='fluent'] .glitch-text::before,
+[data-theme='fluent'] .glitch-text::after,
+[data-theme='vision'] .glitch-text::before,
+[data-theme='vision'] .glitch-text::after {
+    display: none;
+}
+
+/* 在 Brutal / Zen 中禁用呼吸发光 */
+[data-theme='brutal'] .core-breathing,
+[data-theme='zen'] .core-breathing {
+    animation: none;
+    box-shadow: var(--shadow-elevation);
+}
+
+/* Brutal 主题：glow-border 降级为粗边框 */
+[data-theme='brutal'] .glow-border::after {
+    display: none;
+}
+
+[data-theme='brutal'] .glow-border {
+    border: 2px solid #000000;
+    box-shadow: var(--shadow-elevation);
+}
+
+/* Zen 主题：glow-border 降级为细线 */
+[data-theme='zen'] .glow-border::after {
+    display: none;
+}
+
+[data-theme='zen'] .glow-border {
+    border: 1px solid #e5e5e5;
+    box-shadow: var(--shadow-elevation);
+}
+
+/* Fluent 主题：glow-border 改为渐变顶边 */
+[data-theme='fluent'] .glow-border::after {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.08), transparent);
+}
+
+/* Vision 主题：glow-border 改为多彩渐变 */
+[data-theme='vision'] .glow-border::after {
+    background: linear-gradient(135deg, rgba(167, 139, 250, 0.4), transparent 40%, rgba(236, 72, 153, 0.3), transparent 80%);
+}
